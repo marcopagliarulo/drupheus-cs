@@ -241,7 +241,7 @@ Extras go beyond the coding standards. All are enabled by default.
 | `constructorPromotion` | Properties that can be promoted to the constructor | PHPStan |
 | `autowire` | `create()` factories and `services.yml` arguments that can use autowiring; autowired constructors that will fail at runtime | PHPStan |
 | `classHooks` | Procedural hooks that can use `#[Hook]`; leftover `#[LegacyHook]` shims | PHPStan |
-| `pluginAttributes` | Plugins declared with annotations | PHPStan |
+| `pluginAttributes` | Plugin annotations that have an attribute equivalent, plus any listed in `pluginAttributes.additionalEnforced` | PHPStan |
 | `typedProperties` | Properties without a native type | PHPStan |
 | strict types | Files without `declare(strict_types=1)` | PHPCS |
 | config schema | Configuration in `config/install` and `config/optional` named after the extension but without a schema | PHPCS |

@@ -10,6 +10,10 @@ parameters:
 		variableCase:
 			# Either lowerCamelCase or snake_case.
 			style: lowerCamelCase
+		pluginAttributes:
+			# Annotation names to report even when no attribute class with the
+			# same name can be found, for example ['EntityBrowserWidget'].
+			additionalEnforced: []
 		# Rules from the coding standards that Coder does not enforce.
 		standard:
 			nativeTypeHints: true
@@ -31,6 +35,9 @@ parametersSchema:
 		])
 		variableCase: structure([
 			style: anyOf('lowerCamelCase', 'snake_case')
+		])
+		pluginAttributes: structure([
+			additionalEnforced: listOf(string())
 		])
 		standard: structure([
 			nativeTypeHints: bool()
@@ -104,5 +111,8 @@ services:
 		arguments:
 			reportUnavailable: %drupheusCs.autowire.reportUnavailable%
 	- DrupheusCs\PHPStan\Rule\ProceduralHooksRule
-	- DrupheusCs\PHPStan\Rule\PluginAttributesRule
+	-
+		class: DrupheusCs\PHPStan\Rule\PluginAttributesRule
+		arguments:
+			additionalEnforced: %drupheusCs.pluginAttributes.additionalEnforced%
 	- DrupheusCs\PHPStan\Rule\TypedPropertiesRule

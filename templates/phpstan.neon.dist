@@ -14,6 +14,8 @@ parameters:
 	# 	minimumCoreVersion: '11.2'
 	# 	variableCase:
 	# 		style: snake_case
+	# 	pluginAttributes:
+	# 		additionalEnforced: [EntityBrowserWidget]
 	# 	standard:
 	# 		nativeTypeHints: false
 	# 		namingConventions: false
