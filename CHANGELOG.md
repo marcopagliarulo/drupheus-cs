@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0-alpha2
+
+- `pluginAttributes`: only report annotations that have an attribute
+  equivalent, found as `Attribute\{Name}` next to one of the plugin's parent
+  classes or at the root of their extension. Contrib annotations without an
+  attribute are no longer reported.
+- `pluginAttributes`: report every converted annotation on a class, not only
+  the first one, and no longer require the class to be in a `Plugin`
+  namespace.
+- New `pluginAttributes.additionalEnforced` parameter to report annotations
+  whose attribute cannot be detected.
+
 ## 1.0.0-alpha1
 
 First public release.
